@@ -1,10 +1,9 @@
- let humanScore = compScore = 0;
-
 function getComputerChoice() {
     let compChoice = Math.round(2 * Math.random());
     let choice = ["rock","paper","scissor"]; 
     return choice[compChoice];
 }
+
 function getHumanChoice(){
     let humanChoice = prompt("Enter your Choice: Rock,Paper,Scissor");
     humanChoice = humanChoice.toLowerCase();
@@ -41,5 +40,18 @@ function playGame() {
     }
 }
 
+let humanScore = compScore = 0;
 playGame();
+    if(compScore > humanScore) {
+        console.log(`\n Final Scores: You- ${humanScore}\tComputer- ${compScore}`);
+        console.log("Oops! Computer Wins The Game.");
+    }
+    else if(humanScore > compScore) {
+        console.log(`\n Final Scores: You- ${humanScore}\tComputer- ${compScore}`);
+        console.log("Congrats! You Win The Game.");
+    }
+    else {
+        console.log(`\n Final Scores: You- ${humanScore}\tComputer- ${compScore}`);
+        console.log("This Game is a Tie!");
+    }
 
