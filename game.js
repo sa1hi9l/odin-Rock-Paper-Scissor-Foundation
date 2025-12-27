@@ -4,54 +4,89 @@ function getComputerChoice() {
     return choice[compChoice];
 }
 
-function getHumanChoice(){
-    let humanChoice = prompt("Enter your Choice: Rock,Paper,Scissor");
-    humanChoice = humanChoice.toLowerCase();
-    return humanChoice;
-}
-
 function playRound(humanChoice, compChoice) {
-    if((humanChoice == "rock" && compChoice == "rock") || (humanChoice == "paper" && compChoice == "paper") || (humanChoice == "scissor" && compChoice == "scissor")) { 
-        console.log(`Your Choice: ${humanChoice}`);
-        console.log(`Computer Choice: ${compChoice}`);
-        console.log("It's A Tie!");
-        console.log(`Your Score: ${humanScore} \t Computer Score: ${compScore}`);
+    if((humanChoice == "rock" && compChoice == "rock") || 
+       (humanChoice == "paper" && compChoice == "paper") || 
+       (humanChoice == "scissor" && compChoice == "scissor")) 
+    { 
+        para1.textContent = (`Your Choice: ${humanChoice}`);
+        para2.textContent = (`Computer Choice: ${compChoice}`);
+        para3.textContent = ("It's A Tie!");
+        para4.textContent = (`Your Score: ${humanScore} \t Computer Score: ${compScore}`);
     }
-    else if((humanChoice == "rock" && compChoice == "scissor") || (humanChoice == "paper" && compChoice == "rock") || (humanChoice == "scissor" && compChoice == "paper")) { 
+    else if((humanChoice == "rock" && compChoice == "scissor") || 
+            (humanChoice == "paper" && compChoice == "rock") || 
+            (humanChoice == "scissor" && compChoice == "paper")) 
+    { 
         humanScore++;
-        console.log(`Your Choice: ${humanChoice}`);
-        console.log(`Computer Choice: ${compChoice}`);
-        console.log("You Win!");
-        console.log(`Your Score: ${humanScore} \t Computer Score: ${compScore}`);
+        para1.textContent = (`Your Choice: ${humanChoice}`);
+        para2.textContent = (`Computer Choice: ${compChoice}`);
+        para3.textContent = ("You Win!");
+        para4.textContent = (`Your Score: ${humanScore} \t Computer Score: ${compScore}`);
     }
-    else {
+    else 
+    {
         compScore++;
-        console.log(`Your Choice: ${humanChoice}`);
-        console.log(`Computer Choice: ${compChoice}`);
-        console.log("Computer Wins!");
-        console.log(`Your Score: ${humanScore} \t Computer Score: ${compScore}`);
-    }
-}
-function playGame() {
-    for(let i = 0; i < 5; i++) {
-        let humanChoice = getHumanChoice();
-        let compChoice = getComputerChoice();
-        playRound(humanChoice,compChoice);
+        para1.textContent = (`Your Choice: ${humanChoice}`);
+        para2.textContent = (`Computer Choice: ${compChoice}`);
+        para3.textContent = ("Computer Wins!");
+        para4.textContent = (`Your Score: ${humanScore} \t Computer Score: ${compScore}`);
     }
 }
 
-let humanScore = compScore = 0;
-playGame();
-    if(compScore > humanScore) {
-        console.log(`\n Final Scores: You- ${humanScore}\tComputer- ${compScore}`);
-        console.log("Oops! Computer Wins The Game.");
+
+let humanScore = 0;
+let compScore = 0;
+
+let result = document.querySelector(".results");
+let buttons = document.querySelector(".buttons");
+let ch = document.querySelector(".container");
+
+let para1 = document.createElement("p");
+let para2 = document.createElement("p");
+let para3 = document.createElement("p");
+let para4 = document.createElement("p");
+
+let respara1 = document.createElement("p");
+let respara2 = document.createElement("p"); 
+
+let humanChoice = "";
+ch.addEventListener("click",(e)=> {
+    let clicked = e.target;
+    humanChoice = clicked.value;
+    let compChoice = getComputerChoice();
+    playRound(humanChoice,compChoice);
+
+    result.appendChild(para1);
+    result.appendChild(para2);
+    result.appendChild(para3);
+    result.appendChild(para4);
+
+    if(compScore == 5 || humanScore == 5){
+        ch.removeChild(buttons);
+
+        if(compScore > humanScore) {
+            respara1.textContent = (`\n Final Scores: You- ${humanScore}\tComputer- ${compScore}`);
+            respara2.textContent = ("Oops! Computer Wins The Game.");
+        }
+        else if(humanScore > compScore) {
+            respara1.textContent = (`\n Final Scores: You- ${humanScore}\tComputer- ${compScore}`);
+            respara2.textContent = ("Congrats! You Win The Game.");
+        }
+        else {
+            respara1.textContent = (`\n Final Scores: You- ${humanScore}\tComputer- ${compScore}`);
+            respara2.textContent = ("This Game is a Tie!");
+        }
+        result.appendChild(respara1);
+        result.appendChild(respara2);
     }
-    else if(humanScore > compScore) {
-        console.log(`\n Final Scores: You- ${humanScore}\tComputer- ${compScore}`);
-        console.log("Congrats! You Win The Game.");
-    }
-    else {
-        console.log(`\n Final Scores: You- ${humanScore}\tComputer- ${compScore}`);
-        console.log("This Game is a Tie!");
-    }
+
+});
+    
+
+
+
+
+
+
 
