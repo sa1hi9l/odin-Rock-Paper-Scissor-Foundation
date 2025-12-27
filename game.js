@@ -51,7 +51,7 @@ let respara1 = document.createElement("p");
 let respara2 = document.createElement("p"); 
 
 let humanChoice = "";
-ch.addEventListener("click",(e)=> {
+buttons.addEventListener("click",(e)=> {
     let clicked = e.target;
     humanChoice = clicked.value;
     let compChoice = getComputerChoice();
