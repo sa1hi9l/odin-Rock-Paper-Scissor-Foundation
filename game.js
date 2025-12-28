@@ -40,7 +40,7 @@ let compScore = 0;
 
 let result = document.querySelector(".results");
 let buttons = document.querySelector(".buttons");
-let ch = document.querySelector(".container");
+let con = document.querySelector(".container");
 
 let para1 = document.createElement("p");
 let para2 = document.createElement("p");
@@ -63,7 +63,13 @@ buttons.addEventListener("click",(e)=> {
     result.appendChild(para4);
 
     if(compScore == 5 || humanScore == 5){
-        ch.removeChild(buttons);
+        con.removeChild(buttons);
+        const playAgain = document.createElement("button");
+        playAgain.textContent = "Play Again";
+        con.appendChild(playAgain);
+        playAgain.addEventListener("click", () =>{
+            window.location.reload();
+        });
 
         if(compScore > humanScore) {
             respara1.textContent = (`\n Final Scores: You- ${humanScore}\tComputer- ${compScore}`);
